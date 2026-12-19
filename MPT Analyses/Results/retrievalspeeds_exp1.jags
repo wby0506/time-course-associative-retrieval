@@ -1,0 +1,163 @@
+####### Hierarchical latent-trait MPT with TreeBGUS #####
+
+ data{
+for(s in 1:S){
+  zeros[s] <- 0
+}
+}
+
+ model{
+
+ for (n in 1: subjs){
+
+### MPT model equations:
+T_IntactFast[n,1] <- (1-theta[13,n])*theta[22,n]+(1-theta[13,n])*(1-theta[22,n])*theta[7,n]*theta[1,n]+(1-theta[13,n])*(1-theta[22,n])*(1-theta[7,n])*theta[4,n]*theta[1,n]
+T_IntactFast[n,2] <- theta[13,n]
+T_IntactFast[n,3] <- (1-theta[13,n])*(1-theta[22,n])*theta[7,n]*(1-theta[1,n])+(1-theta[13,n])*(1-theta[22,n])*(1-theta[7,n])*theta[4,n]*(1-theta[1,n])
+T_IntactFast[n,4] <- (1-theta[13,n])*(1-theta[22,n])*(1-theta[7,n])*(1-theta[4,n])
+
+T_IntactInt[n,1] <- (1-theta[14,n])*theta[23,n]+(1-theta[14,n])*(1-theta[23,n])*theta[8,n]*theta[2,n]+(1-theta[14,n])*(1-theta[23,n])*(1-theta[8,n])*theta[5,n]*theta[2,n]
+T_IntactInt[n,2] <- theta[14,n]
+T_IntactInt[n,3] <- (1-theta[14,n])*(1-theta[23,n])*theta[8,n]*(1-theta[2,n])+(1-theta[14,n])*(1-theta[23,n])*(1-theta[8,n])*theta[5,n]*(1-theta[2,n])
+T_IntactInt[n,4] <- (1-theta[14,n])*(1-theta[23,n])*(1-theta[8,n])*(1-theta[5,n])
+
+T_IntactSlow[n,1] <- (1-theta[15,n])*theta[24,n]+(1-theta[15,n])*(1-theta[24,n])*theta[9,n]*theta[3,n]+(1-theta[15,n])*(1-theta[24,n])*(1-theta[9,n])*theta[6,n]*theta[3,n]
+T_IntactSlow[n,2] <- theta[15,n]
+T_IntactSlow[n,3] <- (1-theta[15,n])*(1-theta[24,n])*theta[9,n]*(1-theta[3,n])+(1-theta[15,n])*(1-theta[24,n])*(1-theta[9,n])*theta[6,n]*(1-theta[3,n])
+T_IntactSlow[n,4] <- (1-theta[15,n])*(1-theta[24,n])*(1-theta[9,n])*(1-theta[6,n])
+
+T_RelatedFast[n,1] <- (1-theta[16,n])*(1-theta[25,n])*theta[10,n]*theta[1,n]+(1-theta[16,n])*(1-theta[25,n])*(1-theta[10,n])*theta[4,n]*theta[1,n]
+T_RelatedFast[n,2] <- theta[16,n]
+T_RelatedFast[n,3] <- (1-theta[16,n])*theta[25,n]+(1-theta[16,n])*(1-theta[25,n])*theta[10,n]*(1-theta[1,n])+(1-theta[16,n])*(1-theta[25,n])*(1-theta[10,n])*theta[4,n]*(1-theta[1,n])
+T_RelatedFast[n,4] <- (1-theta[16,n])*(1-theta[25,n])*(1-theta[10,n])*(1-theta[4,n])
+
+T_RelatedInt[n,1] <- (1-theta[17,n])*(1-theta[26,n])*theta[11,n]*theta[2,n]+(1-theta[17,n])*(1-theta[26,n])*(1-theta[11,n])*theta[5,n]*theta[2,n]
+T_RelatedInt[n,2] <- theta[17,n]
+T_RelatedInt[n,3] <- (1-theta[17,n])*theta[26,n]+(1-theta[17,n])*(1-theta[26,n])*theta[11,n]*(1-theta[2,n])+(1-theta[17,n])*(1-theta[26,n])*(1-theta[11,n])*theta[5,n]*(1-theta[2,n])
+T_RelatedInt[n,4] <- (1-theta[17,n])*(1-theta[26,n])*(1-theta[11,n])*(1-theta[5,n])
+
+T_RelatedSlow[n,1] <- (1-theta[18,n])*(1-theta[27,n])*theta[12,n]*theta[3,n]+(1-theta[18,n])*(1-theta[27,n])*(1-theta[12,n])*theta[6,n]*theta[3,n]
+T_RelatedSlow[n,2] <- theta[18,n]
+T_RelatedSlow[n,3] <- (1-theta[18,n])*theta[27,n]+(1-theta[18,n])*(1-theta[27,n])*theta[12,n]*(1-theta[3,n])+(1-theta[18,n])*(1-theta[27,n])*(1-theta[12,n])*theta[6,n]*(1-theta[3,n])
+T_RelatedSlow[n,4] <- (1-theta[18,n])*(1-theta[27,n])*(1-theta[12,n])*(1-theta[6,n])
+
+T_UnrelatdFast[n,1] <- (1-theta[19,n])*theta[4,n]*theta[1,n]
+T_UnrelatdFast[n,2] <- (1-theta[19,n])*theta[4,n]*(1-theta[1,n])
+T_UnrelatdFast[n,3] <- theta[19,n]
+T_UnrelatdFast[n,4] <- (1-theta[19,n])*(1-theta[4,n])
+
+T_UnrelatdInt[n,1] <- (1-theta[20,n])*theta[5,n]*theta[2,n]
+T_UnrelatdInt[n,2] <- (1-theta[20,n])*theta[5,n]*(1-theta[2,n])
+T_UnrelatdInt[n,3] <- theta[20,n]
+T_UnrelatdInt[n,4] <- (1-theta[20,n])*(1-theta[5,n])
+
+T_UnrelatdSlow[n,1] <- (1-theta[21,n])*theta[6,n]*theta[3,n]
+T_UnrelatdSlow[n,2] <- (1-theta[21,n])*theta[6,n]*(1-theta[3,n])
+T_UnrelatdSlow[n,3] <- theta[21,n]
+T_UnrelatdSlow[n,4] <- (1-theta[21,n])*(1-theta[6,n])
+
+
+### Multinomial likelihood:
+response.T_IntactFast[n,1:4] ~ dmulti(T_IntactFast[n,1:4],items.T_IntactFast[n])
+response.T_IntactInt[n,1:4] ~ dmulti(T_IntactInt[n,1:4],items.T_IntactInt[n])
+response.T_IntactSlow[n,1:4] ~ dmulti(T_IntactSlow[n,1:4],items.T_IntactSlow[n])
+response.T_RelatedFast[n,1:4] ~ dmulti(T_RelatedFast[n,1:4],items.T_RelatedFast[n])
+response.T_RelatedInt[n,1:4] ~ dmulti(T_RelatedInt[n,1:4],items.T_RelatedInt[n])
+response.T_RelatedSlow[n,1:4] ~ dmulti(T_RelatedSlow[n,1:4],items.T_RelatedSlow[n])
+response.T_UnrelatdFast[n,1:4] ~ dmulti(T_UnrelatdFast[n,1:4],items.T_UnrelatdFast[n])
+response.T_UnrelatdInt[n,1:4] ~ dmulti(T_UnrelatdInt[n,1:4],items.T_UnrelatdInt[n])
+response.T_UnrelatdSlow[n,1:4] ~ dmulti(T_UnrelatdSlow[n,1:4],items.T_UnrelatdSlow[n])
+}
+
+
+### Hierarchical structure: 
+    for(i in 1:subjs) {
+      for(s in 1:S){
+        theta[s,i] <- phi(mu[s] + xi[s]*delta.part.raw[s,i])
+      }
+    }
+    
+
+    # hyperpriors
+    for(i in 1:subjs) {
+      delta.part.raw[1:S,i] ~ dmnorm(zeros,T.prec.part[1:S,1:S])
+    }
+
+    
+    T.prec.part[1:S,1:S] ~ dwish(V, df)
+    Sigma.raw[1:S,1:S] <- inverse(T.prec.part[,])
+    for(s in 1:S){
+      mean[s] <- phi(mu[s])
+      for(q in 1:S){
+        Sigma[s,q] <- Sigma.raw[q,s]*xi[s]*xi[q]
+      }
+    }
+
+    for(s in 1:S){
+      for(q in 1:S){
+        # Off-diagonal elements of S (correlations not affected by xi)
+        rho[s,q] <- Sigma[s,q]/sqrt(Sigma[s,s]*Sigma[q,q])
+      }
+      # Diagonal elements of S (rescale sigma)
+      sigma[s] <- sqrt(Sigma[s,s])
+    }
+
+
+mu[1] ~ dnorm(0,1)
+mu[2] ~ dnorm(0,1)
+mu[3] ~ dnorm(0,1)
+mu[4] ~ dnorm(0,1)
+mu[5] ~ dnorm(0,1)
+mu[6] ~ dnorm(0,1)
+mu[7] ~ dnorm(0,1)
+mu[8] ~ dnorm(0,1)
+mu[9] ~ dnorm(0,1)
+mu[10] ~ dnorm(0,1)
+mu[11] ~ dnorm(0,1)
+mu[12] ~ dnorm(0,1)
+mu[13] ~ dnorm(0,1)
+mu[14] ~ dnorm(0,1)
+mu[15] ~ dnorm(0,1)
+mu[16] ~ dnorm(0,1)
+mu[17] ~ dnorm(0,1)
+mu[18] ~ dnorm(0,1)
+mu[19] ~ dnorm(0,1)
+mu[20] ~ dnorm(0,1)
+mu[21] ~ dnorm(0,1)
+mu[22] ~ dnorm(0,1)
+mu[23] ~ dnorm(0,1)
+mu[24] ~ dnorm(0,1)
+mu[25] ~ dnorm(0,1)
+mu[26] ~ dnorm(0,1)
+mu[27] ~ dnorm(0,1)
+xi[1] ~ dunif(0,10)
+xi[2] ~ dunif(0,10)
+xi[3] ~ dunif(0,10)
+xi[4] ~ dunif(0,10)
+xi[5] ~ dunif(0,10)
+xi[6] ~ dunif(0,10)
+xi[7] ~ dunif(0,10)
+xi[8] ~ dunif(0,10)
+xi[9] ~ dunif(0,10)
+xi[10] ~ dunif(0,10)
+xi[11] ~ dunif(0,10)
+xi[12] ~ dunif(0,10)
+xi[13] ~ dunif(0,10)
+xi[14] ~ dunif(0,10)
+xi[15] ~ dunif(0,10)
+xi[16] ~ dunif(0,10)
+xi[17] ~ dunif(0,10)
+xi[18] ~ dunif(0,10)
+xi[19] ~ dunif(0,10)
+xi[20] ~ dunif(0,10)
+xi[21] ~ dunif(0,10)
+xi[22] ~ dunif(0,10)
+xi[23] ~ dunif(0,10)
+xi[24] ~ dunif(0,10)
+xi[25] ~ dunif(0,10)
+xi[26] ~ dunif(0,10)
+xi[27] ~ dunif(0,10)
+
+
+### No tranformed parameters specified # 
+}
