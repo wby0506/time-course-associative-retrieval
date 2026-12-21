@@ -54,5 +54,4 @@ MPT ANALYSES FOLDER
  plots them as forest plots of posterior differences across retrieval speed
  conditions.
 
--The .RData files in the Results sub-folder are too large for this repository;
- download them from the release.
+-The fitted models (.RData) can be downloaded from the release.
